@@ -1,3 +1,4 @@
+from flask import request
 from flask_restful import Resource
 
 ANIMALES = {
@@ -7,20 +8,20 @@ ANIMALES = {
 
 class Animal(Resource):
     def get(self, id):
-        if int{id} in ANIMALES:
+        if int(id) in ANIMALES:
             return ANIMALES[int(id)], 200
         return 'El animal no existe', 404
 
     def put(self, id):
-        if int{id} in ANIMALES:
+        if int(id) in ANIMALES:
             data = request.get_json()
             animal = ANIMALES[int(id)]
             animal.update(data)
             return 'Animal actualizado con éxito', 200
         return 'El animal no existe', 404
 
-    def delete{self, id}:
-        if int{id} in ANIMALES:
+    def delete(self, id):
+        if int(id) in ANIMALES:
             del ANIMALES[int(id)]
             return 'Animal eliminado con éxito', 200
         return 'El animla no exixte', 404
@@ -28,7 +29,7 @@ class Animal(Resource):
 class Animales(Resource):
     def get(self):
         return ANIMALES, 200
-        
+
     def post(self):
         animal = request-get_json()
         id = int(max(ANIMALES.keys())) + 1

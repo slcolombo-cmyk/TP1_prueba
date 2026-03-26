@@ -1,4 +1,4 @@
-import flask import Flask
+from flask import Flask
 from dotenv import load_dotenv
 from flask_restful import Api
 
@@ -20,7 +20,7 @@ def create_app():
     api.add_resource(resources.AnimalResource, '/animal/<id>')
     api.add_resource(resources.AnimalesResource, '/animales')
 
-    api.init app(app)
+    api.init_app(app)
 
     return app
 
